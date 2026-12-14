@@ -1,12 +1,7 @@
 ---
-import { slug, links, projects, leads, tested, backtest, jobs, tools } from '../data/site';
+import { slug, links, projects, featured, story, jobs, tools } from '../data/site';
 import '../styles.css';
-const get = (n: string) => projects.find((p) => p.name === n)!;
-const code = (n: string) => get(n).code;
-const gemx = get('GEM-X Motion Service'), dental = get('Dental Demand Platform'), desk = get('DataDesk Studio');
-const tags = (p: (typeof projects)[number]) => [p.kind, p.live && 'live', p.code && 'code'].filter(Boolean) as string[];
-const groups = [['all', 'All'], ['live', 'Live'], ['code', 'Open source'], ['ai', 'AI'], ['data', 'Data'], ['backend', 'Backend']];
-const count = (g: string) => projects.filter((p) => g === 'all' || tags(p).includes(g)).length;
+const get = (name: string) => projects.find((p) => p.name === name)!;
 const desc = 'Software engineer in Charlotte. Backend systems and AI infrastructure, with live demos and measured results.';
 ---
 <!doctype html>
@@ -21,206 +16,81 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
   <meta property="og:title" content="Hruthik Narayan Sarva, software engineer" />
   <meta property="og:description" content={desc} />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://hruthik29.github.io/img/share.png" />
+  <meta property="og:image" content="https://hruthik29.github.io/img/share-dots.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Hruthik Narayan Sarva, software engineer in Charlotte, over a map of the city's storm drains" />
+  <meta property="og:image:alt" content="Hruthik Narayan Sarva, software engineer in Charlotte, beside a map of the city's storm drains drawn in dots" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#1f3bd6" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin />
-  <style is:inline>@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:inline>@font-face{font-family:Familjen;src:url(fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="hero" id="top">
-    <div class="map" id="map" aria-hidden="true"><canvas id="base"></canvas><canvas id="flow"></canvas></div>
-    <header class="band">
-      <a class="name" href="#top">Hruthik Sarva</a>
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a><a href="#work">Work</a><a href="#index">Full list</a><a href="#contact">Contact</a>{links.resume && <a href={links.resume}>Résumé</a>}
-      </nav>
-    </header>
-    <div class="band intro">
-      <h1>Hruthik Narayan Sarva</h1>
-      <p class="lead">Software engineer in Charlotte. I build backend systems and AI infrastructure, and I measure whether they work.</p>
-      <p class="actions"><a class="btn" href="#projects">See projects</a><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={`mailto:${links.email}`}>Email</a></p>
+  <a class="skip" href="#webgpu-llm-compiler">Skip to projects</a>
+  <header>
+    <a class="name" href="#top">Hruthik Sarva</a>
+    <nav aria-label="Main"><a href="#all">All projects</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>{links.resume && <a href={links.resume}>Résumé</a>}</nav>
+  </header>
+
+  <main>
+    <div id="story">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <button id="motion" type="button" hidden>Pause motion</button>
+      <div id="steps">
+        <section class="step" id="top" data-demo="deeppipe">
+          <h1>Hruthik Narayan Sarva</h1>
+          <p class="lead">Software engineer in Charlotte. I build backend systems and AI infrastructure, and I measure whether they work.</p>
+          <p class="go"><a class="btn" href="#webgpu-llm-compiler">See projects</a><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={`mailto:${links.email}`}>Email</a></p>
+          <p class="small">The dots trace real storm drains under uptown Charlotte, from my DeepPipe dataset. Scroll to move them.</p>
+        </section>
+        {featured.map((name) => { const p = get(name), s = story(name); return (
+          <section class="step" id={slug(name)} data-demo={slug(name)}>
+            <h2>{name}</h2>
+            <p class="line">{s.line}</p>
+            {s.proof && <div class="proof"><p><b>{s.proof.a}</b> {s.proof.at}</p>{s.proof.b && <p><b>{s.proof.b}</b> {s.proof.bt}</p>}</div>}
+            <p>{s.how}</p>
+            {s.note && <p class="small">{s.note}</p>}
+            {s.limit && <p class="small"><strong>Limit:</strong> {s.limit}</p>}
+            <p class="small">{p.stack}</p>
+            <p class="go"><a class="btn" href={p.live ?? p.code}>{p.live ? s.cta ?? 'Open the live app' : 'See the code'}</a>{p.live && <a href={p.code} aria-label={`${name}: code`}>Code</a>}</p>
+          </section>); })}
+        <section id="all">
+          <h2>All {projects.length} projects</h2>
+          <p class="small">Pick one to see what it does.</p>
+          <ul>{projects.map((p) => { const s = story(p.name), own = featured.includes(p.name); return (
+            <li id={own ? undefined : slug(p.name)} data-demo={slug(p.name)}>
+              <h3><button type="button" aria-expanded="false">{p.name}</button></h3>
+              <p class="where">{p.live && <a href={p.live} aria-label={`${p.name}: live app`}>Live</a>}{p.code && <a href={p.code} aria-label={`${p.name}: code`}>Code</a>}{p.note && !p.code && <span>{p.note}</span>}</p>
+              <div class="more"><p><strong>{s.line}</strong> {s.how}</p>{s.limit && !own && <p class="small">Limit: {s.limit}</p>}<p class="small">{p.stack}</p></div>
+            </li>); })}</ul>
+        </section>
+      </div>
     </div>
-    <p class="band caption"><span id="read">These are the real storm drains under uptown Charlotte, from my DeepPipe dataset. Point at one, or tap it, to follow the water.</span></p>
-  </div>
 
-  <main id="main">
-    <section class="band" id="projects">
-      <h2>Built, then put to the test</h2>
-      <p class="sub">Independent projects. Most have a demo that runs in your browser, and each repo explains its numbers.</p>
-      {leads.map((l, i) => { const p = get(l.name); return (
-        <article class={i % 2 ? 'feature flip' : 'feature'} id={slug(l.name)}>
-          <div>
-            <p class="meta">{l.tag}</p>
-            <h3>{l.name}</h3>
-            <p class="line">{l.line}</p>
-            <p>{l.how}</p>
-            <div class="proof"><p><b>{l.proof.a}</b> {l.proof.at}</p>{l.proof.b && <p><b>{l.proof.b}</b> {l.proof.bt}</p>}</div>
-            <p class="meta">{l.note}</p>
-            <p class="meta"><strong>Limit:</strong> {l.limit}</p>
-            <p class="go"><a class="btn" href={p.live ?? p.code}>{l.cta}</a>{p.live && <a href={p.code} aria-label={`${l.name}: code`}>Code</a>}<span class="meta">{p.stack}</span></p>
-          </div>
-          <a class="shot" href={p.live ?? p.code} aria-label={`Open the ${l.name} ${p.live ? "demo" : "code"}`}><img src={`img/${slug(l.name)}.webp`} width="906" height="506" loading={i ? 'lazy' : 'eager'} alt={l.alt} /></a>
-        </article>); })}
-      <div class="three">
-        {tested.map((t) => { const p = get(t.name); return (
-          <article id={slug(t.name)}>
-            <p class="meta">{t.tag}</p>
-            <h3>{t.name}</h3>
-            <p class="line">{t.line}</p>
-            <p>{t.how}</p>
-            <div class="proof"><p><b>{t.proof.a}</b> {t.proof.at}</p><p><b>{t.proof.b}</b> {t.proof.bt}</p></div>
-            <p class="meta"><strong>Limit:</strong> {t.limit}</p>
-            <p class="meta">{p.stack}</p>
-            <p class="go"><a class="btn" href={p.live}>{t.cta}</a><a href={p.code} aria-label={`${t.name}: code`}>Code</a></p>
-          </article>); })}
-      </div>
+    <section class="band blue" id="work">
+      <h2>Where I have worked</h2>
+      <div class="three">{jobs.map((j) => <article><h3>{j.role}</h3><p>{j.org}<br />{j.when}</p><ul>{j.points.map((x) => <li>{x}</li>)}</ul></article>)}</div>
     </section>
 
-    <section class="tint" id="source">
-      <div class="band">
-        <h2>More systems, with code</h2>
-        <div class="more">
-          <article id="nyc-taxi-forecast">
-            <figure>
-              <figcaption>Forecast error over three unseen months, April to June 2026. Shorter is better.</figcaption>
-              <ol class="bars">{backtest.map((b) => <li class={b.own ? 'own' : ''}><span>{b.name}</span><b>{b.err}%</b><i style={`width:${(b.err / 34.5) * 100}%`}></i></li>)}</ol>
-            </figure>
-            <h3>NYC Taxi Forecast</h3>
-            <p>Forecasts taxi pickups for 263 New York zones over the next hour. A new model goes into service only if it beats simple rules. It runs on replayed trips, because the city publishes them weeks later.</p>
-            <p class="meta">Kafka, Spark, LightGBM, MLflow, Postgres, FastAPI</p>
-            <p class="go"><a class="btn" href={code('NYC Taxi Forecast')}>Code and results</a></p>
-          </article>
-          <article id="approval-coding-agent">
-            <figure class="sign">
-              <figcaption>Shortened from a real run. Try deciding.</figcaption>
-              <pre tabindex="0" aria-label="Proposed edit"><code><span class="dim">edit_file</span>
-<span class="del">- return sum(prices) - discount_percent</span>
-<span class="add">+ return sum(prices) * (1 - discount_percent / 100)</span></code></pre>
-              <p><b>Reviewer model:</b> The proposed action correctly fixes the discount calculation.</p>
-              <p class="go"><button class="btn" id="yes" type="button">Approve</button><button id="no" type="button">Refuse</button></p>
-              <p id="verdict" role="status">Waiting. Nothing has been changed.</p>
-            </figure>
-            <h3>Approval Coding Agent</h3>
-            <p>A coding agent that can't edit a file or run a check until a person approves that exact action. Approved checks are not sandboxed, so untrusted code still needs a container.</p>
-            <p class="meta">Python, SQLite hash-chained log, Ollama</p>
-            <p class="go"><a class="btn" href={code('Approval Coding Agent')}>Code</a></p>
-          </article>
-          <article id="cited-rag">
-            <figure class="qa">
-              <figcaption>Illustration, with one leave policy loaded</figcaption>
-              <dl>
-                <dt>How many unused leave days carry over?</dt>
-                <dd>Up to 5 days carry over to the next year. <mark>Leave policy</mark></dd>
-                <dt>Who approves parental leave?</dt>
-                <dd class="held">Withheld. No supplied source supports an answer.</dd>
-              </dl>
-            </figure>
-            <h3>Cited RAG</h3>
-            <p>Answers questions from your documents, and withholds the answer when a sentence has no citation. It checks that a source is cited, not that the source is right.</p>
-            <p class="meta">FastAPI, BM25 and vector search, reranking, SQLite, Ollama</p>
-            <p class="go"><a class="btn" href={code('Cited RAG')}>Code</a></p>
-          </article>
-          <article id="therapist-matching">
-            <figure><img class="paper" src="img/therapist-matching.webp" width="1104" height="564" loading="lazy" alt="A match scoring 68 of 100, with points for concerns, approach and schedule" /></figure>
-            <h3>Therapist Matching</h3>
-            <p>Matches people with therapists and shows the arithmetic behind every score. All providers are fictional, and the weights are not clinically validated.</p>
-            <p class="meta">Java, Spring Boot, Postgres, React</p>
-            <p class="go"><a class="btn" href={code('Therapist Matching')}>Code</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="live">
-      <h2>Built with a team</h2>
-      <p class="sub">A research project with its code, and two course projects you can open now. Free hosting puts idle apps to sleep, so the first load can take a minute.</p>
-      <article class="feature" id={slug(desk.name)}>
-        <div>
-          <p class="meta">Research at UNC Charlotte</p>
-          <h3>{desk.name}</h3>
-          <p class="line">Ask a dataset a question in plain language, and see the SQL behind the answer.</p>
-          <p>AI agents choose between SQL, document search and prediction. A query that fails is repaired and checked again before it runs.</p>
-          <p class="meta">Built with Dr. Qiong Cheng. I made the original app, the agents and SQL repair, the document search and the streaming to several databases.</p>
-          <p class="meta"><strong>Limit:</strong> It runs on your own computer, not online, and 10 of its 171 tests still need fixing.</p>
-          <p class="go"><a class="btn" href={desk.code}>See the code</a><span class="meta">{desk.stack}</span></p>
-        </div>
-        <a class="shot" href={desk.code} aria-label="Open the DataDesk Studio code"><img src="img/datadesk-studio.webp" width="832" height="465" loading="lazy" alt="DataDesk showing the SQL it wrote and the average monthly spend for three plans: Plus 39.21, Basic 18.29 and Pro 85.31" /></a>
-      </article>
-      <div class="live">
-        <article id="gem-x">
-          <a class="shot" href={gemx.live}><img src="img/gemx.webp" width="1020" height="570" alt="GEM-X showing a soccer clip on the left and the matching 3D skeleton on the right" /></a>
-          <h3>{gemx.name}</h3>
-          <p>Send the motion, not the video. It reads a person's pose from a clip and rebuilds the movement as a 3D skeleton in your browser. A 7.06 MB sample becomes 58 KB of motion data.</p>
-          <p class="meta">Built with Pranay Paul Yatelli. {gemx.stack}.</p>
-          <p class="go"><a class="btn" href={gemx.live}>Open GEM-X</a><a href={gemx.code}>Code</a></p>
-        </article>
-        <article id="dental-demand">
-          <a class="shot" href={dental.live}><img src="img/dental.webp" width="1020" height="570" alt="Dental Demand Platform showing a county map of the United States shaded by demand" /></a>
-          <h3>{dental.name}</h3>
-          <p>Where is dental care needed most? It scores US counties on CDC tooth-loss data, groups similar markets and flags outliers. You set how much age, income and density count.</p>
-          <p class="meta">Team project. {dental.stack}.</p>
-          <p class="go"><a class="btn" href={dental.live}>Open Dental Demand</a><a href={dental.code}>Code</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="deep" id="deeppipe">
-      <div class="band">
-        <div>
-          <h2>225,812 pipes, one city</h2>
-          <p>DeepPipe collects public storm drain records from eight North Carolina cities and turns them into clean, connected networks. This is all of Charlotte.</p>
-          <p>Some cities record which pipe feeds which. For most of the others, the pipeline matches each pipe end to its nearest inlet and keeps the pipe only when both ends land within 3 feet.</p>
-          <p class="go"><a class="btn" href={code('DeepPipe')}>Code and data</a></p>
-        </div>
-        <img src="img/charlotte.webp" width="980" height="1190" loading="lazy" alt="Every storm drain pipe in Charlotte, drawn as fine white lines that form the shape of the city" />
-      </div>
-    </section>
-
-    <section class="band" id="work">
-      <h2>Experience</h2>
-      <div class="jobs">{jobs.map((j) => <article><p class="when">{j.when}</p><div><h3>{j.role}</h3><p class="org">{j.org}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></div></article>)}</div>
-    </section>
-
-    <section class="tint" id="index">
-      <div class="band">
-        <h2>All projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects">{groups.map(([g, l]) => <button type="button" data-f={g} aria-pressed={g === 'all' ? 'true' : 'false'}>{l} <span>{count(g)}</span></button>)}</div>
-        <ul class="list">{projects.map((p) => (
-          <li data-k={tags(p).join(' ')}>
-            <h3>{p.name}</h3>
-            <p>{p.what}</p>
-            <p class="meta">{p.stack}</p>
-            <p class="where">{p.live && <a class="on" href={p.live} aria-label={`${p.name}: live app`}>Live app</a>}{p.code && <a href={p.code} aria-label={`${p.name}: code`}>Code</a>}{p.note && <span>{p.note}</span>}</p>
-          </li>))}</ul>
-      </div>
-    </section>
-
-    <section class="band" id="tools">
-      <h2>Skills, with examples</h2>
-      <div class="two">
-        <dl class="tools">{tools.map((t) => <div><dt>{t.group}</dt><dd>{t.list}</dd><dd class="seen">Examples: {t.seen.map((x) => (typeof x === 'string' ? [x, slug(x)] : x)).map(([n, id], i) => <>{i > 0 && ", "}<a href={`#${id}`}>{n}</a></>)}</dd></div>)}</dl>
-        <div class="edu">
-          <h3>M.S. Computer Science</h3><p>UNC Charlotte, Aug 2025 to Dec 2026. GPA 3.75.</p>
-          <h3>B.Tech. Computer Science and Engineering</h3><p>Malla Reddy Engineering College, 2022.</p>
-          <h3>Certificates</h3><p>AWS Academy Cloud Foundations, AWS Academy Machine Learning Foundations, IBM Introduction to Cloud Computing, SQL Bootcamp (Udemy).</p>
-        </div>
-      </div>
+    <section class="band" id="skills">
+      <h2>What I work with</h2>
+      <dl class="three">{tools.map((t) => <div><dt>{t.group}</dt><dd>{t.list}</dd><dd class="small">Used in {t.seen.map((x) => (typeof x === 'string' ? [x, slug(x)] : x)).map(([n, id], i) => <>{i > 0 && ', '}<a href={`#${id}`}>{n}</a></>)}</dd></div>)}</dl>
+      <h2 class="edu">Education</h2>
+      <dl class="three">
+        <div><dt>M.S. Computer Science</dt><dd>UNC Charlotte, Aug 2025 to Dec 2026. GPA 3.75.</dd></div>
+        <div><dt>B.Tech. Computer Science and Engineering</dt><dd>Malla Reddy Engineering College, 2022.</dd></div>
+        <div><dt>Certificates</dt><dd>AWS Academy Cloud Foundations, AWS Academy Machine Learning Foundations, IBM Introduction to Cloud Computing, SQL Bootcamp (Udemy).</dd></div>
+      </dl>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="band">
-      <h2>Get in touch</h2>
-      <a class="mail" href={`mailto:${links.email}`}>{links.email}</a>
-      <p class="actions"><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a>{links.resume && <a href={links.resume}>Résumé</a>}</p>
-    </div>
+  <footer class="band pink" id="contact">
+    <h2>Get in touch</h2>
+    <a class="mail" href={`mailto:${links.email}`}>{links.email}</a>
+    <p class="go"><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a>{links.resume && <a href={links.resume}>Résumé</a>}</p>
   </footer>
-  <script>import '../site.ts';</script>
+  <script>import '../particles.js';</script>
 </body>
 </html>
