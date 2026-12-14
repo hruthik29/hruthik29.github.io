@@ -355,7 +355,7 @@ export const featured = [...leads, ...tested].map((l) => l.name).concat('DataDes
 
 export const jobs = [
   {
-    when: 'Started Sep 2025',
+    when: 'Sep 2025 to Dec 2026',
     role: 'Research Assistant',
     org: 'UNC Charlotte',
     points: [
