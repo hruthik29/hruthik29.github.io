@@ -31,6 +31,7 @@ export const projects: Project[] = [
   { name: 'Usage Billing', what: 'Usage billing that stays right when events are late or repeated', stack: 'Java 21, Spring Boot, Postgres', kind: 'backend', live: 'https://hruthik29.github.io/usage-billing/', code: gh + 'usage-billing' },
   { name: 'Eval Regression Check', what: 'Tells a real drop in an AI eval from random noise', stack: 'TypeScript', kind: 'ai', live: 'https://hruthik29.github.io/eval-regression-check/', code: gh + 'eval-regression-check' },
   { name: 'MCP Tool Lock', what: 'Blocks MCP tools that change after you approve them', stack: 'TypeScript, no runtime dependencies', kind: 'ai', live: 'https://hruthik29.github.io/mcp-tool-lock/', code: gh + 'mcp-tool-lock' },
+  { name: 'DataDesk Studio', what: 'Answers plain-language questions about a dataset and shows the SQL', stack: 'LangGraph, Flask, DuckDB, pgvector, Spark', kind: 'ai', code: gh + 'datadesk-studio', note: 'UNC Charlotte research' },
   { name: 'GEM-X Motion Service', what: 'Turns a video clip into a moving 3D skeleton in the browser', stack: 'FastAPI, Streamlit, MediaPipe, Docker', kind: 'ai', live: 'https://huggingface.co/spaces/jyomasina/gemx-motion-service', code: gh + 'gemx_service' },
   { name: 'Dental Demand Platform', what: 'Ranks US counties by dental care need', stack: 'Streamlit, scikit-learn, CDC PLACES data', kind: 'data', live: 'https://dentaldemandplatformteam19.streamlit.app', code: gh + 'AI-Powered-Dental-Demand-Platform' },
   { name: 'NYC Taxi Forecast', what: 'Forecasts NYC taxi demand for the next hour', stack: 'Kafka, Spark, LightGBM, MLflow, FastAPI', kind: 'data', code: gh + 'nyc-taxi-forecast' },
@@ -39,7 +40,6 @@ export const projects: Project[] = [
   { name: 'Therapist Matching', what: 'Therapist matching with a score you can check', stack: 'Java, Spring Boot, Postgres, React', kind: 'backend', code: gh + 'therapist-matching' },
   { name: 'DeepPipe', what: 'Storm drain network data for eight North Carolina cities', stack: 'Python, ArcGIS REST, GeoPackage, KDTree', kind: 'data', code: gh + 'DeepPipe_Project' },
   { name: 'Power Infrastructure GIS', what: 'Web map of grid coverage and underserved regions, on synthetic data', stack: 'PostGIS, Flask, React, Leaflet', kind: 'data', code: gh + 'Power-Infrastructure-Spatial-Analysis-Web-GIS-Dashboard' },
-  { name: 'Datadesk Studio', what: 'Answers plain-language questions about a dataset', stack: 'Flask, DuckDB, ChromaDB', kind: 'ai', note: 'UNC Charlotte research' },
   { name: 'Fee calculation engine', what: 'Rule-based fund fees, 100,000+ transactions a run', stack: 'Java, Spring Boot, MySQL, PostgreSQL', kind: 'backend', note: 'Internal at SS&C' },
   { name: 'NAVI', what: 'Assistant that explains code and triages issues', stack: 'Open-source LLMs, RAG, embeddings', kind: 'ai', note: 'Internal at SS&C' },
   { name: 'Churn prediction pipeline', what: 'Validates customer data and serves real-time churn predictions', stack: 'MLflow, Great Expectations, FastAPI, ECS Fargate', kind: 'data', note: 'Code not public' },
@@ -58,15 +58,6 @@ export const leads = [
     alt: 'Speed on an NVIDIA GTX 1650 Ti: 117 tokens a second with one kernel per operation, 147 with a rule of thumb and 836 found by the search.', cta: 'Compile a model',
   },
   {
-    name: 'Invoice Matching', tag: 'Full-stack AI product',
-    line: 'The invoice bills for 24 boxes, but only 18 arrived. Someone has to notice before it is paid.',
-    how: 'AI finds the values on a PDF or photo, plain code reads them and compares them with the order and delivery, and a person approves.',
-    proof: { a: '90 of 90', at: 'practice invoices read correctly', b: '10 of 10', bt: 'wrong totals noticed' },
-    note: 'It has sign-in, roles, background jobs and a history that cannot be edited. Two people cannot pay for the same delivery at once.',
-    limit: 'I made the practice invoices and built the reader on them, so this is not a measure of accuracy on real ones.',
-    alt: 'An invoice next to the result: you owe $640.07, not the $721.15 they asked for, because 24 boxes were billed and 18 arrived.', cta: 'See how it works',
-  },
-  {
     name: 'Outage Root Cause', tag: 'Incident diagnosis',
     line: 'When one service breaks, its neighbours spike too, so the loudest graph is often a bystander.',
     how: 'It uses metrics alone to find the service that moved and stayed moved. It needs no training or service map.',
@@ -74,6 +65,15 @@ export const leads = [
     note: 'How often the true cause ranks first, across 270 recorded outages it had not seen. With the alert one minute late, it is 93% against 23%.',
     limit: 'On 90 outages caused by code bugs, it barely beats the spike method: 74% against 72%.',
     alt: 'Metrics from four services during an outage, with checkoutservice marked as the one that broke.', cta: 'Diagnose an outage',
+  },
+  {
+    name: 'Invoice Matching', tag: 'Full-stack AI product',
+    line: 'The invoice bills for 24 boxes, but only 18 arrived. Someone has to notice before it is paid.',
+    how: 'AI finds the values on a PDF or photo, plain code reads them and compares them with the order and delivery, and a person approves.',
+    proof: { a: '90 of 90', at: 'practice invoices read correctly', b: '10 of 10', bt: 'wrong totals noticed' },
+    note: 'It has sign-in, roles, background jobs and a history that cannot be edited. Two people cannot pay for the same delivery at once.',
+    limit: 'I made the practice invoices and built the reader on them, so this is not a measure of accuracy on real ones.',
+    alt: 'An invoice next to the result: you owe $640.07, not the $721.15 they asked for, because 24 boxes were billed and 18 arrived.', cta: 'See how it works',
   },
   {
     name: 'Silent Agent Failures', tag: 'AI agent reliability',
@@ -136,7 +136,7 @@ export const jobs = [
   {
     when: 'Started Sep 2025', role: 'Research Assistant', org: 'UNC Charlotte',
     points: [
-      'Built the Python and Flask APIs behind Datadesk Studio, which answers plain-language questions over datasets using DuckDB and ChromaDB. Cut query latency by 35%.',
+      'Built the Python and Flask APIs behind DataDesk Studio, which answers plain-language questions over datasets using DuckDB and ChromaDB. Cut query latency by 35%.',
       'Trained a graph neural network for DeepPipe in PyTorch and DGL to predict how storm drain pipes connect, across more than 200,000 segments.',
       'Automated geospatial extraction and cleaning with Python, ArcGIS and QGIS.',
     ],
@@ -161,13 +161,13 @@ export const jobs = [
 
 // Each group names the projects or jobs that show it. Projects link to their own anchor; a pair gives [label, anchor].
 export const tools: { group: string; list: string; seen: (string | [string, string])[] }[] = [
-  { group: 'AI engineering', list: 'AI agents, RAG, LLM evaluation, vector search, MCP, Gemini API, Ollama, ChromaDB', seen: ['Cited RAG', 'Approval Coding Agent', 'Eval Regression Check', 'Silent Agent Failures', 'Invoice Matching'] },
+  { group: 'AI engineering', list: 'AI agents, LangGraph, RAG, LLM evaluation, vector search, MCP, Gemini API, Ollama, ChromaDB, pgvector', seen: ['DataDesk Studio', 'Cited RAG', 'Approval Coding Agent', 'Eval Regression Check', 'Silent Agent Failures', 'Invoice Matching'] },
   { group: 'Machine learning', list: 'PyTorch, graph neural networks, scikit-learn, LightGBM, MLflow, OpenCV, MediaPipe', seen: ['NYC Taxi Forecast', ['DeepPipe', 'deeppipe'], ['GEM-X', 'gem-x'], ['Dental Demand', 'dental-demand']] },
   { group: 'Compilers and GPU', list: 'WebGPU, WGSL, kernel fusion, performance tuning', seen: ['WebGPU LLM Compiler'] },
   { group: 'Backend', list: 'Java, Spring Boot, Python, FastAPI, Flask, Django, Node.js, REST, GraphQL, distributed systems', seen: ['Usage Billing', 'Invoice Matching', 'Therapist Matching', ['SS&C Technologies', 'work']] },
   { group: 'Frontend', list: 'TypeScript, JavaScript, React, Angular, TanStack Query, Vite, HTML, CSS, Streamlit', seen: ['Invoice Matching', 'Therapist Matching', 'Voice Agent Timing'] },
-  { group: 'Data and streaming', list: 'Kafka, Spark, DuckDB, pandas, Great Expectations', seen: ['NYC Taxi Forecast', ['Research at UNC Charlotte', 'work']] },
-  { group: 'Databases', list: 'PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, Cassandra, SQLite', seen: ['Usage Billing', 'Invoice Matching', 'NYC Taxi Forecast', 'Cited RAG'] },
+  { group: 'Data and streaming', list: 'Kafka, Spark, HDFS, DuckDB, pandas, Great Expectations', seen: ['NYC Taxi Forecast', 'DataDesk Studio', ['Research at UNC Charlotte', 'work']] },
+  { group: 'Databases', list: 'PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, Cassandra, SQLite', seen: ['Usage Billing', 'Invoice Matching', 'NYC Taxi Forecast', 'DataDesk Studio'] },
   { group: 'Cloud and delivery', list: 'AWS (EC2, S3, Lambda, ECS Fargate, CloudWatch), Docker, Kubernetes, GitHub Actions, Linux', seen: [['SS&C Technologies', 'work'], ['GEM-X', 'gem-x']] },
   { group: 'Testing', list: 'JUnit, pytest, Selenium, TestNG', seen: ['Usage Billing', 'Invoice Matching', ['SS&C Technologies', 'work']] },
 ];

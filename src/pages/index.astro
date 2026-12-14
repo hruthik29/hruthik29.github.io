@@ -3,7 +3,7 @@ import { slug, links, projects, leads, tested, backtest, jobs, tools } from '../
 import '../styles.css';
 const get = (n: string) => projects.find((p) => p.name === n)!;
 const code = (n: string) => get(n).code;
-const gemx = get('GEM-X Motion Service'), dental = get('Dental Demand Platform');
+const gemx = get('GEM-X Motion Service'), dental = get('Dental Demand Platform'), desk = get('DataDesk Studio');
 const tags = (p: (typeof projects)[number]) => [p.kind, p.live && 'live', p.code && 'code'].filter(Boolean) as string[];
 const groups = [['all', 'All'], ['live', 'Live'], ['code', 'Open source'], ['ai', 'AI'], ['data', 'Data'], ['backend', 'Backend']];
 const count = (g: string) => projects.filter((p) => g === 'all' || tags(p).includes(g)).length;
@@ -20,6 +20,12 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
   <meta property="og:url" content="https://hruthik29.github.io/" />
   <meta property="og:title" content="Hruthik Narayan Sarva, software engineer" />
   <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://hruthik29.github.io/img/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hruthik Narayan Sarva, software engineer in Charlotte, over a map of the city's storm drains" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1f3bd6" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin />
@@ -133,7 +139,19 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
 
     <section class="band" id="live">
       <h2>Built with a team</h2>
-      <p class="sub">Two course projects you can open now. Free hosting puts idle apps to sleep, so the first load can take a minute.</p>
+      <p class="sub">A research project with its code, and two course projects you can open now. Free hosting puts idle apps to sleep, so the first load can take a minute.</p>
+      <article class="feature" id={slug(desk.name)}>
+        <div>
+          <p class="meta">Research at UNC Charlotte</p>
+          <h3>{desk.name}</h3>
+          <p class="line">Ask a dataset a question in plain language, and see the SQL behind the answer.</p>
+          <p>AI agents choose between SQL, document search and prediction. A query that fails is repaired and checked again before it runs.</p>
+          <p class="meta">Built with Dr. Qiong Cheng. I made the original app, the agents and SQL repair, the document search and the streaming to several databases.</p>
+          <p class="meta"><strong>Limit:</strong> It runs on your own computer, not online, and 10 of its 171 tests still need fixing.</p>
+          <p class="go"><a class="btn" href={desk.code}>See the code</a><span class="meta">{desk.stack}</span></p>
+        </div>
+        <a class="shot" href={desk.code} aria-label="Open the DataDesk Studio code"><img src="img/datadesk-studio.webp" width="832" height="465" loading="lazy" alt="DataDesk showing the SQL it wrote and the average monthly spend for three plans: Plus 39.21, Basic 18.29 and Pro 85.31" /></a>
+      </article>
       <div class="live">
         <article id="gem-x">
           <a class="shot" href={gemx.live}><img src="img/gemx.webp" width="1020" height="570" alt="GEM-X showing a soccer clip on the left and the matching 3D skeleton on the right" /></a>
