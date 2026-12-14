@@ -356,7 +356,7 @@ export const featured = [...leads, ...tested].map((l) => l.name).concat('DataDes
 export const jobs = [
   {
     when: 'Sep 2025 to Dec 2026',
-    role: 'Research Assistant',
+    role: 'AI Research Engineer',
     org: 'UNC Charlotte',
     points: [
       'Built the Python and Flask APIs behind DataDesk Studio, which answers plain-language questions over datasets using DuckDB and ChromaDB. Cut query latency by 35%.',
