@@ -36,6 +36,7 @@ export const projects: Project[] = [
     what: 'Checks supplier invoices against orders and deliveries before they are paid',
     stack: 'React, TypeScript, FastAPI, Postgres',
     kind: 'ai',
+    live: 'https://invoice-matching-tgwk.onrender.com',
     code: gh + 'invoice-matching',
   },
   {
@@ -195,6 +196,16 @@ export const leads = [
     cta: 'Compile a model',
   },
   {
+    name: 'Invoice Matching',
+    line: 'The invoice bills for 24 boxes, but only 18 arrived. Someone has to notice before it is paid.',
+    how: 'AI finds the values on a PDF or photo, plain code reads them and compares them with the order and delivery, and a person approves.',
+    proof: { a: '90 of 90', at: 'practice invoices read correctly', b: '10 of 10', bt: 'wrong totals noticed' },
+    note: 'It has sign-in, roles, background jobs and a history that cannot be edited. Two people cannot pay for the same delivery at once.',
+    limit:
+      'I made the practice invoices and built the reader on them, so this is not a measure of accuracy on real ones. The demo sleeps when idle, so the first visit can take a minute.',
+    cta: 'Check an invoice',
+  },
+  {
     name: 'Outage Root Cause',
     line: 'When one service breaks, its neighbours spike too, so the loudest graph is often a bystander.',
     how: 'It uses metrics alone to find the service that moved and stayed moved. It needs no training or service map.',
@@ -202,16 +213,6 @@ export const leads = [
     note: 'How often the true cause ranks first, across 270 recorded outages it had not seen. With the alert one minute late, it is 93% against 23%.',
     limit: 'On 90 outages caused by code bugs, it barely beats the spike method: 74% against 72%.',
     cta: 'Diagnose an outage',
-  },
-  {
-    name: 'Invoice Matching',
-    line: 'The invoice bills for 24 boxes, but only 18 arrived. Someone has to notice before it is paid.',
-    how: 'AI finds the values on a PDF or photo, plain code reads them and compares them with the order and delivery, and a person approves.',
-    proof: { a: '90 of 90', at: 'practice invoices read correctly', b: '10 of 10', bt: 'wrong totals noticed' },
-    note: 'It has sign-in, roles, background jobs and a history that cannot be edited. Two people cannot pay for the same delivery at once.',
-    limit:
-      'I made the practice invoices and built the reader on them, so this is not a measure of accuracy on real ones.',
-    cta: 'See how it works',
   },
   {
     name: 'Silent Agent Failures',
