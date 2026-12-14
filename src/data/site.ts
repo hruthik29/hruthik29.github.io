@@ -124,10 +124,10 @@ export const backtest = [
 
 export const jobs = [
   {
-    when: 'Sep 2025 to Aug 2026', role: 'Research Assistant', org: 'UNC Charlotte',
+    when: 'Started Sep 2025', role: 'Research Assistant', org: 'UNC Charlotte',
     points: [
       'Built the Python and Flask APIs behind Datadesk Studio, which answers plain-language questions over datasets using DuckDB and ChromaDB. Cut query latency by 35%.',
-      'Trained a graph neural network for DeepPipe in PyTorch and DGL to predict how storm drain pipes connect, reaching 94% accuracy across more than 200,000 segments.',
+      'Trained a graph neural network for DeepPipe in PyTorch and DGL to predict how storm drain pipes connect, across more than 200,000 segments.',
       'Automated geospatial extraction and cleaning with Python, ArcGIS and QGIS.',
     ],
   },
