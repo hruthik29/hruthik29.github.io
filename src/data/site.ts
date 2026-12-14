@@ -24,6 +24,7 @@ export const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 
 export const projects: Project[] = [
   { name: 'WebGPU LLM Compiler', what: 'Compiles a language model into GPU code tuned to your graphics card', stack: 'TypeScript, WebGPU', kind: 'ai', live: 'https://hruthik29.github.io/webgpu-llm-compiler/', code: gh + 'webgpu-llm-compiler' },
+  { name: 'Invoice Matching', what: 'Checks supplier invoices against orders and deliveries before they are paid', stack: 'React, TypeScript, FastAPI, Postgres', kind: 'ai', code: gh + 'invoice-matching' },
   { name: 'Outage Root Cause', what: 'Names the service that caused an outage', stack: 'Python', kind: 'backend', live: 'https://hruthik29.github.io/outage-root-cause/', code: gh + 'outage-root-cause' },
   { name: 'Silent Agent Failures', what: 'Finds AI agent runs that failed without saying so', stack: 'Python, no dependencies', kind: 'ai', live: 'https://hruthik29.github.io/silent-agent-failures/', code: gh + 'silent-agent-failures' },
   { name: 'Voice Agent Timing', what: 'Finds where a voice agent interrupts or replies late', stack: 'TypeScript, audio processing', kind: 'ai', live: 'https://hruthik29.github.io/voice-agent-timing/', code: gh + 'voice-agent-timing' },
@@ -55,6 +56,15 @@ export const leads = [
     note: 'Two models on two GPUs in one laptop. Much of the gain is better-written kernels, and the search adds about 1.2 to 1.5 times. Scores match Hugging Face Transformers to within 0.00005.',
     limit: "Ollama's native CUDA code is still 1.4 to 2.9 times faster. The live demo needs Chrome or Edge on a computer, and shows a recorded run elsewhere.",
     alt: 'Speed on an NVIDIA GTX 1650 Ti: 117 tokens a second with one kernel per operation, 147 with a rule of thumb and 836 found by the search.', cta: 'Compile a model',
+  },
+  {
+    name: 'Invoice Matching', tag: 'Full-stack AI product',
+    line: 'The invoice bills for 24 boxes, but only 18 arrived. Someone has to notice before it is paid.',
+    how: 'AI finds the values on a PDF or photo, plain code reads them and compares them with the order and delivery, and a person approves.',
+    proof: { a: '90 of 90', at: 'practice invoices read correctly', b: '10 of 10', bt: 'wrong totals noticed' },
+    note: 'It has sign-in, roles, background jobs and a history that cannot be edited. Two people cannot pay for the same delivery at once.',
+    limit: 'I made the practice invoices and built the reader on them, so this is not a measure of accuracy on real ones.',
+    alt: 'An invoice next to the result: you owe $640.07, not the $721.15 they asked for, because 24 boxes were billed and 18 arrived.', cta: 'See how it works',
   },
   {
     name: 'Outage Root Cause', tag: 'Incident diagnosis',
@@ -151,11 +161,13 @@ export const jobs = [
 
 // Each group names the projects or jobs that show it. Projects link to their own anchor; a pair gives [label, anchor].
 export const tools: { group: string; list: string; seen: (string | [string, string])[] }[] = [
-  { group: 'AI systems', list: 'RAG, agents, MCP, evaluation, Ollama, ChromaDB, PyTorch', seen: ['Silent Agent Failures', 'Eval Regression Check', 'MCP Tool Lock', 'Cited RAG'] },
+  { group: 'AI engineering', list: 'AI agents, RAG, LLM evaluation, vector search, MCP, Gemini API, Ollama, ChromaDB', seen: ['Cited RAG', 'Approval Coding Agent', 'Eval Regression Check', 'Silent Agent Failures', 'Invoice Matching'] },
+  { group: 'Machine learning', list: 'PyTorch, graph neural networks, scikit-learn, LightGBM, MLflow, OpenCV, MediaPipe', seen: ['NYC Taxi Forecast', ['DeepPipe', 'deeppipe'], ['GEM-X', 'gem-x'], ['Dental Demand', 'dental-demand']] },
   { group: 'Compilers and GPU', list: 'WebGPU, WGSL, kernel fusion, performance tuning', seen: ['WebGPU LLM Compiler'] },
-  { group: 'Backend', list: 'Java, Spring Boot, Python, FastAPI, Flask, Node.js, REST, GraphQL', seen: ['Usage Billing', 'Therapist Matching', ['SS&C Technologies', 'work']] },
-  { group: 'Data and streaming', list: 'Kafka, Spark, LightGBM, MLflow, DuckDB, Great Expectations', seen: ['NYC Taxi Forecast'] },
-  { group: 'Databases', list: 'PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, Cassandra', seen: ['Usage Billing', 'NYC Taxi Forecast', 'Therapist Matching'] },
-  { group: 'Cloud and delivery', list: 'AWS (EC2, S3, Lambda, ECS Fargate, CloudWatch), Docker, Kubernetes, CI/CD', seen: [['SS&C Technologies', 'work'], ['GEM-X', 'gem-x']] },
-  { group: 'Frontend and testing', list: 'TypeScript, JavaScript, React, Angular, Selenium, JUnit, TestNG', seen: ['Voice Agent Timing', 'Therapist Matching'] },
+  { group: 'Backend', list: 'Java, Spring Boot, Python, FastAPI, Flask, Django, Node.js, REST, GraphQL, distributed systems', seen: ['Usage Billing', 'Invoice Matching', 'Therapist Matching', ['SS&C Technologies', 'work']] },
+  { group: 'Frontend', list: 'TypeScript, JavaScript, React, Angular, TanStack Query, Vite, HTML, CSS, Streamlit', seen: ['Invoice Matching', 'Therapist Matching', 'Voice Agent Timing'] },
+  { group: 'Data and streaming', list: 'Kafka, Spark, DuckDB, pandas, Great Expectations', seen: ['NYC Taxi Forecast', ['Research at UNC Charlotte', 'work']] },
+  { group: 'Databases', list: 'PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, Cassandra, SQLite', seen: ['Usage Billing', 'Invoice Matching', 'NYC Taxi Forecast', 'Cited RAG'] },
+  { group: 'Cloud and delivery', list: 'AWS (EC2, S3, Lambda, ECS Fargate, CloudWatch), Docker, Kubernetes, GitHub Actions, Linux', seen: [['SS&C Technologies', 'work'], ['GEM-X', 'gem-x']] },
+  { group: 'Testing', list: 'JUnit, pytest, Selenium, TestNG', seen: ['Usage Billing', 'Invoice Matching', ['SS&C Technologies', 'work']] },
 ];

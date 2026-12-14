@@ -46,7 +46,7 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
   <main id="main">
     <section class="band" id="projects">
       <h2>Built, then put to the test</h2>
-      <p class="sub">Independent projects. Each demo runs in your browser, and every number can be checked in its repo.</p>
+      <p class="sub">Independent projects. Most have a demo that runs in your browser, and each repo explains its numbers.</p>
       {leads.map((l, i) => { const p = get(l.name); return (
         <article class={i % 2 ? 'feature flip' : 'feature'} id={slug(l.name)}>
           <div>
@@ -57,9 +57,9 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
             <div class="proof"><p><b>{l.proof.a}</b> {l.proof.at}</p>{l.proof.b && <p><b>{l.proof.b}</b> {l.proof.bt}</p>}</div>
             <p class="meta">{l.note}</p>
             <p class="meta"><strong>Limit:</strong> {l.limit}</p>
-            <p class="go"><a class="btn" href={p.live}>{l.cta}</a><a href={p.code} aria-label={`${l.name}: code`}>Code</a><span class="meta">{p.stack}</span></p>
+            <p class="go"><a class="btn" href={p.live ?? p.code}>{l.cta}</a>{p.live && <a href={p.code} aria-label={`${l.name}: code`}>Code</a>}<span class="meta">{p.stack}</span></p>
           </div>
-          <a class="shot" href={p.live} aria-label={`Open the ${l.name} demo`}><img src={`img/${slug(l.name)}.webp`} width="906" height="506" loading={i ? 'lazy' : 'eager'} alt={l.alt} /></a>
+          <a class="shot" href={p.live ?? p.code} aria-label={`Open the ${l.name} ${p.live ? "demo" : "code"}`}><img src={`img/${slug(l.name)}.webp`} width="906" height="506" loading={i ? 'lazy' : 'eager'} alt={l.alt} /></a>
         </article>); })}
       <div class="three">
         {tested.map((t) => { const p = get(t.name); return (
@@ -184,9 +184,9 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
     </section>
 
     <section class="band" id="tools">
-      <h2>Skills, and where I used them</h2>
+      <h2>Skills, with examples</h2>
       <div class="two">
-        <dl class="tools">{tools.map((t) => <div><dt>{t.group}</dt><dd>{t.list}</dd><dd class="seen">Used in {t.seen.map((x) => (typeof x === 'string' ? [x, slug(x)] : x)).map(([n, id], i) => <>{i > 0 && ", "}<a href={`#${id}`}>{n}</a></>)}</dd></div>)}</dl>
+        <dl class="tools">{tools.map((t) => <div><dt>{t.group}</dt><dd>{t.list}</dd><dd class="seen">Examples: {t.seen.map((x) => (typeof x === 'string' ? [x, slug(x)] : x)).map(([n, id], i) => <>{i > 0 && ", "}<a href={`#${id}`}>{n}</a></>)}</dd></div>)}</dl>
         <div class="edu">
           <h3>M.S. Computer Science</h3><p>UNC Charlotte, Aug 2025 to Dec 2026. GPA 3.75.</p>
           <h3>B.Tech. Computer Science and Engineering</h3><p>Malla Reddy Engineering College, 2022.</p>
