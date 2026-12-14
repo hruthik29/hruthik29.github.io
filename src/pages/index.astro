@@ -42,7 +42,7 @@ const desc = 'Software engineer in Charlotte. Backend systems and AI infrastruct
         <section class="step" id="top" data-demo="deeppipe">
           <h1>Hruthik Narayan Sarva</h1>
           <p class="lead">Software engineer in Charlotte. I build backend systems and AI infrastructure, and I measure whether they work.</p>
-          <p class="go"><a class="btn" href="#webgpu-llm-compiler">See projects</a><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={`mailto:${links.email}`}>Email</a></p>
+          <p class="go"><a class="btn" href="#webgpu-llm-compiler">See projects</a><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a>{links.resume && <a href={links.resume}>Résumé</a>}<a href={`mailto:${links.email}`}>Email</a></p>
           <p class="small">The dots trace real storm drains under uptown Charlotte, from my DeepPipe dataset. Scroll to move them.</p>
         </section>
         {featured.map((name) => { const p = get(name), s = story(name); return (

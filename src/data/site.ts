@@ -5,7 +5,7 @@ export const links = {
   email: 'hruthiknarayan@gmail.com',
   github: 'https://github.com/hruthik29',
   linkedin: 'https://www.linkedin.com/in/hruthik-narayan/',
-  resume: '', // put a file in public/ and name it here to show the links,
+  resume: 'Hruthik-Narayan-Sarva-Resume.pdf', // made from resume/resume.html
 };
 
 export type Kind = 'ai' | 'data' | 'backend';
@@ -416,12 +416,12 @@ export const tools: { group: string; list: string; seen: (string | [string, stri
   },
   {
     group: 'Backend',
-    list: 'Java, Spring Boot, Python, FastAPI, Flask, Django, Node.js, REST, GraphQL, distributed systems',
+    list: 'Java, Spring Boot, Python, FastAPI, Flask, Node.js, REST, distributed systems',
     seen: ['Usage Billing', 'Invoice Matching', 'Therapist Matching', ['SS&C Technologies', 'work']],
   },
   {
     group: 'Frontend',
-    list: 'TypeScript, JavaScript, React, Angular, TanStack Query, Vite, HTML, CSS, Streamlit',
+    list: 'TypeScript, JavaScript, React, TanStack Query, Vite, HTML, CSS, Streamlit',
     seen: ['Invoice Matching', 'Therapist Matching', 'Voice Agent Timing'],
   },
   {
@@ -431,7 +431,7 @@ export const tools: { group: string; list: string; seen: (string | [string, stri
   },
   {
     group: 'Databases',
-    list: 'PostgreSQL, PostGIS, MySQL, SQL Server, MongoDB, Cassandra, SQLite',
+    list: 'PostgreSQL, PostGIS, MySQL, MongoDB, SQLite',
     seen: ['Usage Billing', 'Invoice Matching', 'NYC Taxi Forecast', 'DataDesk Studio'],
   },
   {

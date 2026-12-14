@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hruthik Narayan Sarva, résumé</title>
+<style>
+@font-face { font-family: Familjen; src: url(../public/fonts/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; }
+@page { size: letter; margin: 0.4in 0.55in; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 9.6pt/1.28 Familjen, Arial, sans-serif; color: #14141a; font-variant-ligatures: none; }
+h1 { font-size: 25pt; line-height: 1; letter-spacing: -0.02em; margin: 0 0 5pt; }
+h2 { font-size: 12pt; line-height: 1.1; color: #2345c9; margin: 7pt 0 3.5pt; padding-bottom: 2.5pt; border-bottom: 1.2pt solid #2345c9; }
+h3 { font-size: 10.4pt; line-height: 1.25; margin: 0; display: flex; justify-content: space-between; gap: 12pt; }
+h3 span { font-weight: 400; white-space: nowrap; }
+p { margin: 0; }
+a { color: #2345c9; text-decoration: none; }
+ul { margin: 1pt 0 4pt; padding-left: 12pt; }
+li { margin-bottom: 1pt; }
+.skills p { margin-bottom: 1.5pt; }
+</style>
+</head>
+<body>
+<h1>Hruthik Narayan Sarva</h1>
+<p>Charlotte, NC | <a href="mailto:hruthiknarayan@gmail.com">hruthiknarayan@gmail.com</a> | <a href="https://hruthik29.github.io/">hruthik29.github.io</a> | <a href="https://github.com/hruthik29">github.com/hruthik29</a> | <a href="https://www.linkedin.com/in/hruthik-narayan/">linkedin.com/in/hruthik-narayan</a></p>
+
+<h2>Summary</h2>
+<p>Software engineer with 3+ years building Java and Spring Boot services for investment platforms, now finishing an M.S. in Computer Science. I build backend systems and AI infrastructure, and I measure whether they work: 21 projects, 9 with a live demo.</p>
+
+<h2>Experience</h2>
+<h3>Research Assistant, UNC Charlotte <span>Sep 2025 to Aug 2026</span></h3>
+<ul>
+<li>Built DataDesk Studio with Dr. Qiong Cheng: LangGraph agents that answer plain-language questions about a dataset, and write, check and repair the SQL. Cut query latency by 35%.</li>
+<li>Trained a graph neural network in PyTorch and DGL to predict how storm drain pipes connect, across 200,000+ segments.</li>
+<li>Automated the extraction and cleaning of large geospatial datasets with Python, ArcGIS and QGIS.</li>
+</ul>
+<h3>Senior Software Engineer, SS&amp;C Technologies, Hyderabad <span>Apr 2024 to Aug 2025</span></h3>
+<ul>
+<li>Built a fund fee and commission engine in Java and Spring Boot that runs 100,000+ transactions at a time through 20+ configurable rules.</li>
+<li>Made calculations 27% faster under production load by optimizing MySQL and PostgreSQL queries.</li>
+<li>Containerized services with Docker and added them to CI/CD, cutting deployment issues by 30%.</li>
+</ul>
+<h3>Software Engineer, SS&amp;C Technologies, Hyderabad <span>Mar 2022 to Mar 2024</span></h3>
+<ul>
+<li>Built NAVI, an assistant using open-source LLMs and RAG that explains code and triages issues across 25+ repositories for 40+ engineers. Reduced developer task time by 20%.</li>
+<li>Built secure REST APIs and configuration screens for a multi-tenant investment platform covering nine product types.</li>
+<li>Automated 100+ regression tests with Selenium, TestNG and JUnit, cutting manual testing by 55%.</li>
+</ul>
+
+<h2>Projects</h2>
+<h3><a href="https://hruthik29.github.io/webgpu-llm-compiler/">WebGPU LLM Compiler</a> <span>TypeScript, WebGPU</span></h3>
+<ul><li>Compiles a language model into GPU code and searches for the fastest version on the user's graphics card. Runs 3.3 to 7.1 times faster than one simple kernel per operation, on two models and two GPUs.</li></ul>
+<h3><a href="https://hruthik29.github.io/outage-root-cause/">Outage Root Cause</a> <span>Python</span></h3>
+<ul><li>Names the service that caused an outage from metrics alone. Ranked the true cause first in 93% of 270 unseen outages, against 76% for blaming the biggest spike.</li></ul>
+<h3><a href="https://hruthik29.github.io/usage-billing/">Usage Billing</a> <span>Java 21, Spring Boot, Postgres</span></h3>
+<ul><li>Bills correctly when usage events arrive late, twice or out of order. Exact to the cent in all 2,000 randomly generated histories, and takes in about 72,000 events a second on a laptop.</li></ul>
+<h3><a href="https://github.com/hruthik29/invoice-matching">Invoice Matching</a> <span>React, TypeScript, FastAPI, Postgres</span></h3>
+<ul><li>Checks supplier invoices against orders and deliveries before they are paid. AI finds the values, plain code checks them and a person approves. Has roles, background jobs, an audit history and 355 automated tests.</li></ul>
+<h3><a href="https://hruthik29.github.io/silent-agent-failures/">Silent Agent Failures</a> <span>Python</span></h3>
+<ul><li>Finds AI agent runs that failed without saying so, by comparing replays of the same task. Tested on 2,624 public agent runs.</li></ul>
+
+<h2>Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> Java, Python, TypeScript, JavaScript, SQL</p>
+<p><b>Backend and frontend:</b> Spring Boot, FastAPI, Flask, Node.js, REST APIs, React, Vite, HTML, CSS</p>
+<p><b>AI and machine learning:</b> AI agents, LangGraph, RAG, LLM evaluation, MCP, PyTorch, scikit-learn, LightGBM, MLflow</p>
+<p><b>Data:</b> PostgreSQL, MySQL, MongoDB, SQLite, DuckDB, pgvector, Kafka, Spark, pandas</p>
+<p><b>Cloud and testing:</b> AWS, Docker, GitHub Actions, Linux, JUnit, pytest, Selenium, TestNG</p>
+</div>
+
+<h2>Education</h2>
+<h3>M.S. Computer Science, UNC Charlotte, GPA 3.75 <span>Aug 2025 to Dec 2026</span></h3>
+<h3>B.Tech. Computer Science and Engineering, Malla Reddy Engineering College <span>2022</span></h3>
+<p style="margin-top:3pt"><b>Certificates:</b> AWS Academy Cloud Foundations, AWS Academy Machine Learning Foundations, IBM Introduction to Cloud Computing, SQL Bootcamp (Udemy)</p>
+</body>
+</html>

@@ -9,7 +9,7 @@ npm run build    # output in dist/
 ```
 
 - Edit projects, jobs, links and tools in `src/data/site.ts`.
-- To show a résumé, put the file in `public/` and set `links.resume`.
+- The résumé is `resume/resume.html`. Print it to PDF from Chrome, save it in `public/` and name it in `links.resume`.
 - The dots are in `src/particles.js`, and each project's animation is in `src/demos.js`. A new project needs an
   animation there with the same name as its anchor, such as `usage-billing`.
 - `src/data/drains.json` holds the storm drains around uptown Charlotte, from the
