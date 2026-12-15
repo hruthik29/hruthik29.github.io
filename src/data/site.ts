@@ -28,7 +28,7 @@ export const projects: Project[] = [
     what: 'Compiles a language model into GPU code tuned to your graphics card',
     stack: 'TypeScript, WebGPU',
     kind: 'ai',
-    live: 'https://hruthik29.github.io/webgpu-llm-compiler/',
+    live: 'https://hruthik29.github.io/WebGPUCompiler/',
     code: gh + 'webgpu-llm-compiler',
   },
   {
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     what: 'Names the service that caused an outage',
     stack: 'Python',
     kind: 'backend',
-    live: 'https://hruthik29.github.io/outage-root-cause/',
+    live: 'https://hruthik29.github.io/OutageRootCause/',
     code: gh + 'outage-root-cause',
   },
   {
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     what: 'Finds AI agent runs that failed without saying so',
     stack: 'Python, no dependencies',
     kind: 'ai',
-    live: 'https://hruthik29.github.io/silent-agent-failures/',
+    live: 'https://hruthik29.github.io/SilentAgentFailures/',
     code: gh + 'silent-agent-failures',
   },
   {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     what: 'Finds where a voice agent interrupts or replies late',
     stack: 'TypeScript, audio processing',
     kind: 'ai',
-    live: 'https://hruthik29.github.io/voice-agent-timing/',
+    live: 'https://hruthik29.github.io/VoiceAgentTiming/',
     code: gh + 'voice-agent-timing',
   },
   {
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     what: 'Usage billing that stays right when events are late or repeated',
     stack: 'Java 21, Spring Boot, Postgres',
     kind: 'backend',
-    live: 'https://hruthik29.github.io/usage-billing/',
+    live: 'https://hruthik29.github.io/UsageBilling/',
     code: gh + 'usage-billing',
   },
   {
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     what: 'Tells a real drop in an AI eval from random noise',
     stack: 'TypeScript',
     kind: 'ai',
-    live: 'https://hruthik29.github.io/eval-regression-check/',
+    live: 'https://hruthik29.github.io/EvalRegressionCheck/',
     code: gh + 'eval-regression-check',
   },
   {
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     what: 'Blocks MCP tools that change after you approve them',
     stack: 'TypeScript, no runtime dependencies',
     kind: 'ai',
-    live: 'https://hruthik29.github.io/mcp-tool-lock/',
+    live: 'https://hruthik29.github.io/MCPToolLock/',
     code: gh + 'mcp-tool-lock',
   },
   {

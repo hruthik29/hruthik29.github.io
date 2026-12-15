@@ -13,4 +13,4 @@ npm run build    # output in dist/
 - The dots are in `src/particles.js`, and each project's animation is in `src/demos.js`. A new project needs an
   animation there with the same name as its anchor, such as `usage-billing`.
 - `src/data/drains.json` holds the storm drains around uptown Charlotte, from the
-  [DeepPipe](https://github.com/hruthik29/DeepPipe_Project) dataset, as line segments in a 160 x 90 box.
+  [DeepPipe](https://github.com/hruthik29/DeepPipe) dataset, as line segments in a 160 x 90 box.
