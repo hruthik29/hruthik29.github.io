@@ -47,6 +47,28 @@ export const demos = {
       if (!j && t > 4.4) k.t('broke', x + 69, y + 8, 6.5, 'h', 'right');
     });
   },
+  'lab-robot-scheduler'(k, t) {
+    // A plan on two arms and three instruments; the centrifuge breaks and the rest moves round it.
+    const X = 36,
+      bars = [
+        [0, 4, 5], [0, 18, 5], [0, 44, 5], [0, 70, 5], [0, 92, 5, 106],
+        [1, 30, 5], [1, 56, 5], [1, 84, 5, 90], [1, 104, 5, 114],
+        [2, 6, 11], [2, 24, 11], [2, 50, 11], [2, 76, 11, 93],
+        [3, 20, 6], [3, 38, 6], [3, 64, 6], [3, 90, 6, 108],
+        [4, 30, 26], [4, 58, 26, 72],
+      ],
+      grow = clamp(t / 2.8) * 122,
+      q = ease((t - 4) / 1.4);
+    ['Arm A', 'Arm B', 'Spin', 'Count', 'Incubate'].forEach((n, j) => k.t(n, 4, 13 + j * 16, 6, 'i'));
+    if (t > 3.1) k.r(X + 72, 38, 18 * ease((t - 3.1) * 3), 10, 'h');
+    bars.forEach(([j, x, w, x2]) => {
+      if (x > grow) return;
+      const nx = x2 == null ? x : x + (x2 - x) * q;
+      k.r(X + nx, 6 + j * 16, Math.min(w, grow - x), 10, x2 != null && t > 3.1 ? 'c' : 'd');
+    });
+    if (t > 3.3) k.t('Centrifuge down', 4, 88, 6.5, 'h');
+    if (t > 5.4) k.t('Replanned', 156, 88, 6.5, 'h', 'right');
+  },
   'invoice-matching'(k, t) {
     k.t('Billed', 6, 11, 6.5, 'i');
     k.t('24', 154, 11, 9, 'i', 'right');

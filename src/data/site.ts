@@ -29,7 +29,7 @@ export const projects: Project[] = [
     stack: 'TypeScript, WebGPU',
     kind: 'ai',
     live: 'https://hruthik29.github.io/WebGPUCompiler/',
-    code: gh + 'webgpu-llm-compiler',
+    code: gh + 'WebGPUCompiler',
   },
   {
     name: 'Invoice Matching',
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     stack: 'React, TypeScript, FastAPI, Postgres',
     kind: 'ai',
     live: 'https://invoice-matching-tgwk.onrender.com',
-    code: gh + 'invoice-matching',
+    code: gh + 'InvoiceMatching',
   },
   {
     name: 'Outage Root Cause',
@@ -45,7 +45,15 @@ export const projects: Project[] = [
     stack: 'Python',
     kind: 'backend',
     live: 'https://hruthik29.github.io/OutageRootCause/',
-    code: gh + 'outage-root-cause',
+    code: gh + 'OutageRootCause',
+  },
+  {
+    name: 'Lab Robot Scheduler',
+    what: 'Plans two robot arms moving living cells between lab instruments, and replans when one breaks',
+    stack: 'Python, OR-Tools CP-SAT',
+    kind: 'backend',
+    live: 'https://hruthik29.github.io/LabRobotScheduler/',
+    code: gh + 'LabRobotScheduler',
   },
   {
     name: 'Silent Agent Failures',
@@ -53,7 +61,7 @@ export const projects: Project[] = [
     stack: 'Python, no dependencies',
     kind: 'ai',
     live: 'https://hruthik29.github.io/SilentAgentFailures/',
-    code: gh + 'silent-agent-failures',
+    code: gh + 'SilentAgentFailures',
   },
   {
     name: 'Voice Agent Timing',
@@ -61,7 +69,7 @@ export const projects: Project[] = [
     stack: 'TypeScript, audio processing',
     kind: 'ai',
     live: 'https://hruthik29.github.io/VoiceAgentTiming/',
-    code: gh + 'voice-agent-timing',
+    code: gh + 'VoiceAgentTiming',
   },
   {
     name: 'Usage Billing',
@@ -69,7 +77,7 @@ export const projects: Project[] = [
     stack: 'Java 21, Spring Boot, Postgres',
     kind: 'backend',
     live: 'https://hruthik29.github.io/UsageBilling/',
-    code: gh + 'usage-billing',
+    code: gh + 'UsageBilling',
   },
   {
     name: 'Eval Regression Check',
@@ -77,7 +85,7 @@ export const projects: Project[] = [
     stack: 'TypeScript',
     kind: 'ai',
     live: 'https://hruthik29.github.io/EvalRegressionCheck/',
-    code: gh + 'eval-regression-check',
+    code: gh + 'EvalRegressionCheck',
   },
   {
     name: 'MCP Tool Lock',
@@ -85,14 +93,14 @@ export const projects: Project[] = [
     stack: 'TypeScript, no runtime dependencies',
     kind: 'ai',
     live: 'https://hruthik29.github.io/MCPToolLock/',
-    code: gh + 'mcp-tool-lock',
+    code: gh + 'MCPToolLock',
   },
   {
     name: 'DataDesk Studio',
     what: 'Answers plain-language questions about a dataset and shows the SQL',
     stack: 'LangGraph, Flask, DuckDB, pgvector, Spark',
     kind: 'ai',
-    code: gh + 'datadesk-studio',
+    code: gh + 'DataDeskStudio',
     note: 'UNC Charlotte research',
   },
   {
@@ -101,7 +109,7 @@ export const projects: Project[] = [
     stack: 'FastAPI, Streamlit, MediaPipe, Docker',
     kind: 'ai',
     live: 'https://huggingface.co/spaces/jyomasina/gemx-motion-service',
-    code: gh + 'gemx_service',
+    code: gh + 'GemX',
   },
   {
     name: 'Dental Demand Platform',
@@ -109,49 +117,49 @@ export const projects: Project[] = [
     stack: 'Streamlit, scikit-learn, CDC PLACES data',
     kind: 'data',
     live: 'https://dentaldemandplatformteam19.streamlit.app',
-    code: gh + 'AI-Powered-Dental-Demand-Platform',
+    code: gh + 'DentalDemand',
   },
   {
     name: 'NYC Taxi Forecast',
     what: 'Forecasts NYC taxi demand for the next hour',
     stack: 'Kafka, Spark, LightGBM, MLflow, FastAPI',
     kind: 'data',
-    code: gh + 'nyc-taxi-forecast',
+    code: gh + 'NYCTaxiForecast',
   },
   {
     name: 'Approval Coding Agent',
     what: 'Coding agent that needs approval for every change',
     stack: 'Python, Ollama, event sourcing',
     kind: 'ai',
-    code: gh + 'approval-coding-agent',
+    code: gh + 'ApprovalCodingAgent',
   },
   {
     name: 'Cited RAG',
     what: 'RAG service that withholds uncited answers',
     stack: 'FastAPI, SQLite, Ollama, hybrid search',
     kind: 'ai',
-    code: gh + 'cited-rag',
+    code: gh + 'CitedRAG',
   },
   {
     name: 'Therapist Matching',
     what: 'Therapist matching with a score you can check',
     stack: 'Java, Spring Boot, Postgres, React',
     kind: 'backend',
-    code: gh + 'therapist-matching',
+    code: gh + 'TherapistMatching',
   },
   {
     name: 'DeepPipe',
     what: 'Storm drain network data for eight North Carolina cities',
     stack: 'Python, ArcGIS REST, GeoPackage, KDTree',
     kind: 'data',
-    code: gh + 'DeepPipe_Project',
+    code: gh + 'DeepPipe',
   },
   {
     name: 'Power Infrastructure GIS',
     what: 'Web map of grid coverage and underserved regions, on synthetic data',
     stack: 'PostGIS, Flask, React, Leaflet',
     kind: 'data',
-    code: gh + 'Power-Infrastructure-Spatial-Analysis-Web-GIS-Dashboard',
+    code: gh + 'PowerInfraGIS',
   },
   {
     name: 'Fee calculation engine',
@@ -235,6 +243,19 @@ export const leads = [
 ];
 
 export const tested = [
+  {
+    name: 'Lab Robot Scheduler',
+    line: 'Living cells can wait only minutes between steps, and two robot arms share the instruments.',
+    how: 'A constraint programming model plans every move, a separate validator checks each plan, and it replans when an arm or instrument breaks.',
+    proof: {
+      a: '53% fewer',
+      at: 'timing windows broken after a breakdown, replanned against pushed later',
+      b: '83% less',
+      bt: 'time over the windows when steps run late, with slack and replanning',
+    },
+    limit: 'The process and the lab are made up, timing noise is simulated, and it has not driven real robots.',
+    cta: 'Break something',
+  },
   {
     name: 'Usage Billing',
     line: 'Usage events arrive late, twice and out of order. The bill still has to be right.',
@@ -414,6 +435,11 @@ export const tools: { group: string; list: string; seen: (string | [string, stri
     group: 'Compilers and GPU',
     list: 'WebGPU, WGSL, kernel fusion, performance tuning',
     seen: ['WebGPU LLM Compiler'],
+  },
+  {
+    group: 'Planning and optimization',
+    list: 'Constraint programming, OR-Tools CP-SAT, scheduling, discrete-event simulation',
+    seen: ['Lab Robot Scheduler'],
   },
   {
     group: 'Backend',
